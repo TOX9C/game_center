@@ -1,0 +1,94 @@
+.status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.turnIndicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.playerIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: 2px solid;
+}
+
+.playerIcon.x {
+    background: rgba(229, 115, 115, 0.1);
+    color: #e57373;
+    border-color: #e57373;
+}
+
+.playerIcon.o {
+    background: rgba(100, 181, 246, 0.1);
+    color: #64b5f6;
+    border-color: #64b5f6;
+}
+
+.messageContainer {
+    text-align: center;
+}
+
+.message {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #e5e5e5;
+    margin: 0;
+}
+
+.hint {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.resetButton {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background: transparent;
+    color: #e5e5e5;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.resetButton:hover,
+.resetButton:active {
+    background: #1a1a1a;
+    border-color: #444;
+}
+
+.resetIcon {
+    font-size: 0.95rem;
+}
+
+/* Larger screens */
+@media (min-width: 601px) {
+    .playerIcon {
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+    }
+
+    .message {
+        font-size: 1.1rem;
+    }
+}

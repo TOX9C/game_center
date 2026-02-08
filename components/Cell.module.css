@@ -1,0 +1,56 @@
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #2a2a2a;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  font-weight: 600;
+  transition: background 0.15s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+.cell.playable {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cell.playable:hover,
+.cell.playable:active {
+  background: #1a1a1a;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.x .mark {
+  color: #e57373;
+}
+
+.o .mark {
+  color: #64b5f6;
+}
+
+/* Larger touch targets on mobile */
+@media (max-width: 600px) {
+  .cell {
+    font-size: clamp(1.1rem, 5vw, 1.6rem);
+    min-height: 28px;
+  }
+}
+
+@media (min-width: 601px) {
+  .cell {
+    font-size: 1.4rem;
+  }
+}

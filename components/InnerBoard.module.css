@@ -1,0 +1,66 @@
+.innerBoard {
+    position: relative;
+    padding: clamp(3px, 1vw, 6px);
+    border-radius: 6px;
+    background: transparent;
+    border: 2px solid transparent;
+    transition: border-color 0.15s ease;
+}
+
+.innerBoard.active {
+    border-color: #444;
+    background: #1a1a1a;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1px, 0.5vw, 2px);
+}
+
+.winnerOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    z-index: 10;
+    background: rgba(15, 15, 15, 0.85);
+}
+
+.winnerMark {
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: 700;
+}
+
+.x .winnerMark {
+    color: #e57373;
+}
+
+.o .winnerMark {
+    color: #64b5f6;
+}
+
+.drawMark {
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: 700;
+    color: #666;
+}
+
+/* Tablet and up */
+@media (min-width: 601px) {
+    .innerBoard {
+        padding: 6px;
+        border-radius: 8px;
+    }
+
+    .grid {
+        gap: 2px;
+    }
+
+    .winnerMark,
+    .drawMark {
+        font-size: 2.8rem;
+    }
+}

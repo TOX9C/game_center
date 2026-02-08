@@ -1,0 +1,204 @@
+.loading {
+    color: #888;
+    text-align: center;
+    padding: 2rem;
+}
+
+.main {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    padding-top: env(safe-area-inset-top, 1rem);
+    padding-bottom: env(safe-area-inset-bottom, 1rem);
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.backLink,
+.backButton {
+    align-self: flex-start;
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    transition: color 0.15s ease;
+    touch-action: manipulation;
+}
+
+.backLink:hover,
+.backButton:hover {
+    color: #fff;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+.title {
+    font-size: clamp(1.25rem, 5vw, 1.5rem);
+    font-weight: 600;
+    margin: 0;
+    color: #fff;
+}
+
+.subtitle {
+    color: #888;
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+}
+
+.modeLabel {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.modeGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 1.5rem;
+}
+
+.modeCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1.25rem 1rem;
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.modeCard:hover,
+.modeCard:active {
+    border-color: #444;
+    background: #1a1a1a;
+}
+
+.modeIcon {
+    font-size: 1.75rem;
+}
+
+.modeName {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    color: #fff;
+}
+
+.modeDescription {
+    color: #888;
+    margin: 0;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.rules {
+    width: 100%;
+    max-width: 400px;
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.rulesSummary {
+    padding: 0.875rem 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    color: #888;
+    transition: color 0.15s ease;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    touch-action: manipulation;
+}
+
+.rulesSummary::-webkit-details-marker {
+    display: none;
+}
+
+.rulesSummary::before {
+    content: '▶';
+    font-size: 0.6em;
+    transition: transform 0.15s ease;
+}
+
+details[open] .rulesSummary::before {
+    transform: rotate(90deg);
+}
+
+.rulesSummary:hover {
+    color: #fff;
+}
+
+.rulesContent {
+    padding: 0 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.rulesContent p {
+    margin: 0;
+    color: #888;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Phone specific */
+@media (max-width: 480px) {
+    .main {
+        padding: 0.75rem;
+    }
+
+    .modeGrid {
+        gap: 0.5rem;
+    }
+
+    .modeCard {
+        padding: 1rem 0.75rem;
+    }
+}
+
+/* Landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+    .main {
+        padding: 0.5rem;
+    }
+
+    .header {
+        margin-bottom: 0.5rem;
+    }
+
+    .modeGrid {
+        margin-bottom: 1rem;
+    }
+}
